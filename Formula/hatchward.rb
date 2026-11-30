@@ -20,7 +20,7 @@ class Hatchward < Formula
   # So the two facts are linked. If the tag prefix is ever dropped, the scan
   # starts working again, this line becomes redundant, and audit starts failing
   # — change both together.
-  version "0.15.0"
+  version "0.16.0"
 
   # The EULA has no SPDX identifier, and :cannot_represent is the documented
   # value for that. A bare string like "Proprietary" is not a valid expression
@@ -45,23 +45,23 @@ class Hatchward < Formula
   # "invalid attribute for formula ... url ()".
   on_macos do
     on_arm do
-      url "https://github.com/hatchward/homebrew-tap/releases/download/hatchward-v0.15.0/hatchward_v0.15.0_darwin_arm64.tar.gz"
-      sha256 "1f616ebacc81f2fac2c2c045e8a4f3931bd8715ba31c8e4ac238a1554b342b25"
+      url "https://github.com/hatchward/homebrew-tap/releases/download/hatchward-v0.16.0/hatchward_v0.16.0_darwin_arm64.tar.gz"
+      sha256 "27fbf848e244933d2a63cedb50ccc436578970e2f18798827069d3fa11ebd2cf"
     end
     on_intel do
-      url "https://github.com/hatchward/homebrew-tap/releases/download/hatchward-v0.15.0/hatchward_v0.15.0_darwin_amd64.tar.gz"
-      sha256 "4cc1244a18342dcea580aedd2a8f62a2cd47eaa3401381cfa9e13bb219c98e56"
+      url "https://github.com/hatchward/homebrew-tap/releases/download/hatchward-v0.16.0/hatchward_v0.16.0_darwin_amd64.tar.gz"
+      sha256 "a06ea12cff5544687c826f4e25d1ad4dc194e345fcd9302185dffa74ecac9c56"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/hatchward/homebrew-tap/releases/download/hatchward-v0.15.0/hatchward_v0.15.0_linux_arm64.tar.gz"
-      sha256 "0c7fbcf8d5c568e9a08aec8da21bd01c6e5e7e1d86ed942f42428e5e5a36e0b2"
+      url "https://github.com/hatchward/homebrew-tap/releases/download/hatchward-v0.16.0/hatchward_v0.16.0_linux_arm64.tar.gz"
+      sha256 "e05e66307ac838fa8968ecd6266d234673b9add73c397bf1c85628460e5e2b6a"
     end
     on_intel do
-      url "https://github.com/hatchward/homebrew-tap/releases/download/hatchward-v0.15.0/hatchward_v0.15.0_linux_amd64.tar.gz"
-      sha256 "a5db6ccf0d5515ecf2a14512109c876e0b1099fa0f6172515a6751e0662d4055"
+      url "https://github.com/hatchward/homebrew-tap/releases/download/hatchward-v0.16.0/hatchward_v0.16.0_linux_amd64.tar.gz"
+      sha256 "ce674645c0dd67c61619a784180912bd3101bc8982ec0860932116b2a9ae716f"
     end
   end
 
@@ -86,8 +86,15 @@ class Hatchward < Formula
   # This and `hatchward service install`'s own launchd agent are TWO
   # supervisors for the same runner. `hatchward service status` reports what
   # is actually installed. Pick one.
+  #
+  # An explicit PATH, because launchd's default (/usr/bin:/bin:/usr/sbin:/sbin)
+  # has no `docker`: Docker Desktop links it into /usr/local/bin, which on
+  # Apple Silicon is not HOMEBREW_PREFIX/bin. Without it the runner can't start
+  # a container or reach the daemon for companions. `hatchward service install`
+  # writes the installing shell's PATH into its own unit for the same reason.
   service do
     run [opt_bin/"hatchward"]
+    environment_variables PATH: "#{std_service_path_env}:/usr/local/bin"
     keep_alive true
     log_path var/"log/hatchward-runner.log"
     error_log_path var/"log/hatchward-runner.log"
@@ -99,6 +106,6 @@ class Hatchward < Formula
   # still holds before trusting the installed binary to be notarized.
 
   test do
-    assert_match "v0.15.0", shell_output("#{bin}/hatchward --version")
+    assert_match "v0.16.0", shell_output("#{bin}/hatchward --version")
   end
 end
