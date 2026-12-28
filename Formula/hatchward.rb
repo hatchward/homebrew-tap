@@ -20,7 +20,7 @@ class Hatchward < Formula
   # So the two facts are linked. If the tag prefix is ever dropped, the scan
   # starts working again, this line becomes redundant, and audit starts failing
   # — change both together.
-  version "0.19.0"
+  version "0.20.0"
 
   # The EULA has no SPDX identifier, and :cannot_represent is the documented
   # value for that. A bare string like "Proprietary" is not a valid expression
@@ -45,23 +45,23 @@ class Hatchward < Formula
   # "invalid attribute for formula ... url ()".
   on_macos do
     on_arm do
-      url "https://github.com/hatchward/homebrew-tap/releases/download/hatchward-v0.19.0/hatchward_v0.19.0_darwin_arm64.tar.gz"
-      sha256 "f01d19a5f34eda4dd18424fa188ab6a46c8c7a1d3809cfb75e5c990022fe9608"
+      url "https://github.com/hatchward/homebrew-tap/releases/download/hatchward-v0.20.0/hatchward_v0.20.0_darwin_arm64.tar.gz"
+      sha256 "0db56d4f3f2a2468fe156263a562487ac78e849d2862d6e39cb308b61f2c0fbb"
     end
     on_intel do
-      url "https://github.com/hatchward/homebrew-tap/releases/download/hatchward-v0.19.0/hatchward_v0.19.0_darwin_amd64.tar.gz"
-      sha256 "7143666bee15df752ebfbb15a9dbc9247c4e89e5035959b452a4ac87e22f9a04"
+      url "https://github.com/hatchward/homebrew-tap/releases/download/hatchward-v0.20.0/hatchward_v0.20.0_darwin_amd64.tar.gz"
+      sha256 "dff87f6088ddc5219af0bff050e995f87c59e492658a62b7019e4f9fca79cb28"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/hatchward/homebrew-tap/releases/download/hatchward-v0.19.0/hatchward_v0.19.0_linux_arm64.tar.gz"
-      sha256 "0d812dc5989066aaeef5b7720101c1ca8a87b958ff35b616a55d2b0966377b61"
+      url "https://github.com/hatchward/homebrew-tap/releases/download/hatchward-v0.20.0/hatchward_v0.20.0_linux_arm64.tar.gz"
+      sha256 "70d2b0922775ace03051f868e09b9d7ded85a99083ebc373f849d317f06c5c93"
     end
     on_intel do
-      url "https://github.com/hatchward/homebrew-tap/releases/download/hatchward-v0.19.0/hatchward_v0.19.0_linux_amd64.tar.gz"
-      sha256 "b1973d3f4637aaba20ba20dd5b49bcc70f8a135be5157ca3cb451973f3d3ccb7"
+      url "https://github.com/hatchward/homebrew-tap/releases/download/hatchward-v0.20.0/hatchward_v0.20.0_linux_amd64.tar.gz"
+      sha256 "abf5acec34183bf1cbab39e1da8ca8e14dcc008fa3ab9acb7959612991eb4855"
     end
   end
 
@@ -106,6 +106,6 @@ class Hatchward < Formula
   # still holds before trusting the installed binary to be notarized.
 
   test do
-    assert_match "v0.19.0", shell_output("#{bin}/hatchward --version")
+    assert_match "v0.20.0", shell_output("#{bin}/hatchward --version")
   end
 end
